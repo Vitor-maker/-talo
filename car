@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPrime – Carros com os melhores preços</title>
+    <meta name="description" content="AutoPrime: sua concessionária de confiança. Carros novos e seminovos com preços imperdíveis, financiamento fácil e qualidade garantida.">
+    
+    <!-- Font Awesome (versão normal, sem media tricks) -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.3/css/all.css" integrity="sha384-SZXxX4whJ79/gErwcOYf+zWLeJdY/qpuqC4cAa9rOGUstPomtqpuNWT9wdPEn2fk" crossorigin="anonymous">
+    
+    <!-- Google Fonts (Roboto) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+    
+    <!-- Estilos principais (simplificados, baseados no design original) -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            background-color: #fff;
+            line-height: 1.5;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        /* Header */
+        .site-header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 0.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .logo span {
+            font-size: 0.9rem;
+            display: block;
+            font-weight: 300;
+        }
+        .painel-cliente {
+            background-color: #ff9800;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            color: #000;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .painel-cliente i {
+            font-size: 1.2rem;
+        }
+        /* Menu */
+        .menu-principal {
+            background-color: #f8f9fa;
+            border-bottom: 2px solid #1e3c72;
+        }
+        .menu-principal ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0.8rem;
+        }
+        .menu-principal li {
+            margin: 0 1rem;
+        }
+        .menu-principal a {
+            color: #1e3c72;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .menu-principal a:hover {
+            color: #ff9800;
+        }
+        /* Hero Slider (simples) */
+        .hero {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem;
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1600');
+            background-size: cover;
+            background-position: center;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #ff9800;
+            color: #000;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background-color: #e68900;
+            transform: scale(1.05);
+        }
+        /* Seções */
+        .section {
+            padding: 4rem 2rem;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: #1e3c72;
+        }
+        .section-title span {
+            color: #ff9800;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        /* Quem somos */
+        .quem-somos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        .quem-somos-texto h3 {
+            font-size: 1.8rem;
+            margin: 1rem 0;
+            color: #1e3c72;
+        }
+        .missao-visao {
+            background: #f1f1f1;
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #555;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+        .tab-btn.active {
+            background: #1e3c72;
+            color: white;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        /* Vantagens */
+        .vantagens-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .vantagem-item {
+            text-align: center;
+            padding: 2rem;
+            background: #f9f9f9;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .vantagem-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .vantagem-item i {
+            font-size: 3rem;
+            color: #ff9800;
+            margin-bottom: 1rem;
+        }
+        .vantagem-item h3 {
+            margin-bottom: 0.5rem;
+            color: #1e3c72;
+        }
+        /* Planos (carros) */
+        .planos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .plano-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .plano-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .plano-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        .plano-header {
+            background: #1e3c72;
+            color: white;
+            padding: 1rem;
+        }
+        .plano-header h3 {
+            font-size: 1.5rem;
+        }
+        .plano-preco {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2a5298;
+            margin: 1rem 0;
+        }
+        .plano-preco small {
+            font-size: 1rem;
+            color: #777;
+        }
+        .plano-features {
+            list-style: none;
+            padding: 0 1rem 1rem;
+        }
+        .plano-features li {
+            margin: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.3rem;
+        }
+        .plano-features i {
+            color: #4caf50;
+            margin-right: 0.5rem;
+        }
+        .plano-btn {
+            display: block;
+            background: #ff9800;
+            color: #000;
+            padding: 0.8rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .plano-btn:hover {
+            background: #e68900;
+        }
+        .ribbon {
+            background: #ff9800;
+            color: #000;
+            display: inline-block;
+            padding: 0.2rem 2rem;
+            font-weight: bold;
+            transform: rotate(45deg);
+            position: absolute;
+            top: 20px;
+            right: -40px;
+        }
+        .plano-card {
+            position: relative;
+            overflow: hidden;
+        }
+        /* Depoimentos */
+        .depoimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .depoimento {
+            background: #f1f1f1;
+            padding: 2rem;
+            border-radius: 10px;
+            position: relative;
+        }
+        .depoimento i.fa-quote-right {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 2rem;
+            color: #ccc;
+        }
+        .autor {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .autor img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .autor-info h4 {
+            color: #1e3c72;
+        }
+        /* Contato */
+        .contato-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .btn-enviar {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-enviar:hover {
+            background: #2a5298;
+        }
+        .local-info {
+            background: #f1f1f1;
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+        .local-info iframe {
+            width: 100%;
+            height: 250px;
+            border: 0;
+            margin-top: 1rem;
+        }
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-col h4 {
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #ff9800;
+            display: inline-block;
+            padding-bottom: 0.3rem;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col li {
+            margin: 0.5rem 0;
+        }
+        .footer-col i {
+            margin-right: 0.5rem;
+            color: #ff9800;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #2a5298;
+        }
+        /* WhatsApp fixo */
+        .whatsapp-fixo {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 999;
+            transition: 0.3s;
+        }
+        .whatsapp-fixo:hover {
+            transform: scale(1.1);
+        }
+        @media (max-width: 768px) {
+            .quem-somos-grid, .contato-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo">
+            <h1>AutoPrime</h1>
+            <span>Carros com os melhores preços</span>
+        </div>
+        <div>
+            <a href="#" class="painel-cliente"><i class="fas fa-user-cog"></i> Área do Cliente</a>
+        </div>
+    </header>
+
+    <nav class="menu-principal">
+        <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#quemsomos">Quem Somos</a></li>
+            <li><a href="#vantagens">Vantagens</a></li>
+            <li><a href="#modelos">Modelos</a></li>
+            <li><a href="#ofertas">Ofertas</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Hero / Slider -->
+        <section id="inicio" class="hero">
+            <h2>Encontre o carro dos seus sonhos</h2>
+            <p>Modelos novos e seminovos com as melhores condições do mercado. Financiamento facilitado e garantia de procedência.</p>
+            <a href="#modelos" class="btn">Ver modelos</a>
+        </section>
+
+        <!-- Quem Somos -->
+        <section id="quemsomos" class="section">
+            <div class="container quem-somos-grid">
+                <div class="quem-somos-texto">
+                    <h2 class="section-title"><span>Quem</span> Somos</h2>
+                    <p>A AutoPrime é uma concessionária com mais de 10 anos de experiência, dedicada a oferecer os melhores veículos com transparência e qualidade. Nossa equipe é apaixonada por carros e está pronta para ajudar você a encontrar o modelo ideal.</p>
+                    <div class="missao-visao">
+                        <div class="tabs">
+                            <button class="tab-btn active" onclick="showTab('missao')">Missão</button>
+                            <button class="tab-btn" onclick="showTab('visao')">Visão</button>
+                            <button class="tab-btn" onclick="showTab('valores')">Valores</button>
+                        </div>
+                        <div id="missao" class="tab-content active">
+                            <p>Proporcionar a melhor experiência na compra de veículos, unindo qualidade, confiança e preço justo.</p>
+                        </div>
+                        <div id="visao" class="tab-content">
+                            <p>Ser referência no mercado automotivo nacional, reconhecida pela ética e inovação.</p>
+                        </div>
+                        <div id="valores" class="tab-content">
+                            <p>Transparência, respeito ao cliente, qualidade e melhoria contínua.</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1567808295888-5e07406cd248?w=600" alt="Concessionária" style="border-radius: 10px;">
+                </div>
+            </div>
+        </section>
+
+        <!-- Vantagens -->
+        <section id="vantagens" class="section" style="background: #f4f7fc;">
+            <div class="container">
+                <h2 class="section-title"><span>Vantagens</span> de ser cliente</h2>
+                <div class="vantagens-grid">
+                    <div class="vantagem-item">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Qualidade garantida</h3>
+                        <p>Todos os veículos passam por rigorosa inspeção.</p>
+                    </div>
+                    <div class="vantagem-item">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <h3>Melhores preços</h3>
+                        <p>Condições especiais e financiamento próprio.</p>
+                    </div>
+                    <div class="vantagem-item">
+                        <i class="fas fa-headset"></i>
+                        <h3>Suporte pós-venda</h3>
+                        <p>Assistência completa incluso na compra.</p>
+                    </div>
+                    <div class="vantagem-item">
+                        <i class="fas fa-car"></i>
+                        <h3>Test-drive</h3>
+                        <p>Agende um test-drive sem compromisso.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modelos (carros) -->
+        <section id="modelos" class="section">
+            <div class="container">
+                <h2 class="section-title"><span>Nossos</span> Modelos</h2>
+                <div class="planos-grid">
+                    <div class="plano-card">
+                        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=400" alt="Carro 1">
+                        <div class="plano-header">
+                            <h3>Hatch Compacto</h3>
+                        </div>
+                        <div class="plano-preco">R$ 49.900 <small>à vista</small></div>
+                        <ul class="plano-features">
+                            <li><i class="fas fa-check"></i> 2023</li>
+                            <li><i class="fas fa-check"></i> 0 km</li>
+                            <li><i class="fas fa-check"></i> Ar condicionado</li>
+                        </ul>
+                        <a href="#" class="plano-btn">Quero este</a>
+                    </div>
+                    <div class="plano-card">
+                        <div class="ribbon">DESTAQUE</div>
+                        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400" alt="Carro 2">
+                        <div class="plano-header">
+                            <h3>Sedan Executivo</h3>
+                        </div>
+                        <div class="plano-preco">R$ 79.900 <small>à vista</small></div>
+                        <ul class="plano-features">
+                            <li><i class="fas fa-check"></i> 2024</li>
+                            <li><i class="fas fa-check"></i> 0 km</li>
+                            <li><i class="fas fa-check"></i> Câmbio automático</li>
+                            <li><i class="fas fa-check"></i> Bancos em couro</li>
+                        </ul>
+                        <a href="#" class="plano-btn">Quero este</a>
+                    </div>
+                    <div class="plano-card">
+                        <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=400" alt="Carro 3">
+                        <div class="plano-header">
+                            <h3>SUV Familiar</h3>
+                        </div>
+                        <div class="plano-preco">R$ 109.900 <small>à vista</small></div>
+                        <ul class="plano-features">
+                            <li><i class="fas fa-check"></i> 2023</li>
+                            <li><i class="fas fa-check"></i> Seminovo</li>
+                            <li><i class="fas fa-check"></i> 7 lugares</li>
+                            <li><i class="fas fa-check"></i> Câmera de ré</li>
+                        </ul>
+                        <a href="#" class="plano-btn">Quero este</a>
+                    </div>
+                    <div class="plano-card">
+                        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400" alt="Carro 4">
+                        <div class="plano-header">
+                            <h3>Picape</h3>
+                        </div>
+                        <div class="plano-preco">R$ 149.900 <small>à vista</small></div>
+                        <ul class="plano-features">
+                            <li><i class="fas fa-check"></i> 2024</li>
+                            <li><i class="fas fa-check"></i> 0 km</li>
+                            <li><i class="fas fa-check"></i> Diesel</li>
+                            <li><i class="fas fa-check"></i> Tração 4x4</li>
+                        </ul>
+                        <a href="#" class="plano-btn">Quero este</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ofertas Especiais (antigo empresas) -->
+        <section id="ofertas" class="section" style="background: #eef2f7;">
+            <div class="container">
+                <h2 class="section-title"><span>Ofertas</span> Especiais</h2>
+                <div class="planos-grid">
+                    <div class="plano-card">
+                        <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=400" alt="Oferta 1">
+                        <div class="plano-header">
+                            <h3>Seminovos Selecionados</h3>
+                        </div>
+                        <div class="plano-preco">R$ 35.900</div>
+                        <ul class="plano-features">
+                            <li><i class="fas fa-check"></i> Revisados</li>
+                            <li><i class="fas fa-check"></i> Garantia de 6 meses</li>
+                        </ul>
+                        <a href="#" class="plano-btn">Ver oferta</a>
+                    </div>
+                    <div class="plano-card">
+                        <img src="https://images.unsplash.com/photo-1618843479313-40f0afb4b76f?w=400" alt="Oferta 2">
+                        <div class="plano-header">
+                            <h3>Plano de Financiamento</h3>
+                        </div>
+                        <div class="plano-preco">Taxas a partir de 0,99%</div>
+                        <ul class="plano-features">
+                            <li><i class="fas fa-check"></i> Aprovação rápida</li>
+                            <li><i class="fas fa-check"></i> Entrada facilitada</li>
+                        </ul>
+                        <a href="#" class="plano-btn">Simular</a>
+                    </div>
+                    <div class="plano-card">
+                        <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=400" alt="Oferta 3">
+                        <div class="plano-header">
+                            <h3>Consórcio</h3>
+                        </div>
+                        <div class="plano-preco">Planos a partir de R$ 500</div>
+                        <ul class="plano-features">
+                            <li><i class="fas fa-check"></i> Contemplação por sorteio</li>
+                            <li><i class="fas fa-check"></i> Lance livre</li>
+                        </ul>
+                        <a href="#" class="plano-btn">Saiba mais</a>
+                    </div>
+                    <div class="plano-card">
+                        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400" alt="Oferta 4">
+                        <div class="plano-header">
+                            <h3>Seguro AutoPrime</h3>
+                        </div>
+                        <div class="plano-preco">Proteção completa</div>
+                        <ul class="plano-features">
+                            <li><i class="fas fa-check"></i> Cobertura nacional</li>
+                            <li><i class="fas fa-check"></i> Carro reserva</li>
+                        </ul>
+                        <a href="#" class="plano-btn">Cotar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Depoimentos -->
+        <section id="depoimentos" class="section">
+            <div class="container">
+                <h2 class="section-title"><span>Depoimentos</span> de Clientes</h2>
+                <div class="depoimentos-grid">
+                    <div class="depoimento">
+                        <div class="autor">
+                            <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Cliente">
+                            <div class="autor-info">
+                                <h4>Carlos Andrade</h4>
+                                <p>Comprou um Sedan Executivo</p>
+                            </div>
+                        </div>
+                        <p>"Atendimento excelente, negociação transparente. O carro estava impecável e entregaram antes do prazo. Recomendo!"</p>
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                    <div class="depoimento">
+                        <div class="autor">
+                            <img src="https://randomuser.me/api/portraits/women/2.jpg" alt="Cliente">
+                            <div class="autor-info">
+                                <h4>Fernanda Lima</h4>
+                                <p>Comprou um Hatch</p>
+                            </div>
+                        </div>
+                        <p>"Facilidade no financiamento e ótimo suporte pós-venda. Já indiquei para amigos e todos aprovaram."</p>
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                    <div class="depoimento">
+                        <div class="autor">
+                            <img src="https://randomuser.me/api/portraits/men/3.jpg" alt="Cliente">
+                            <div class="autor-info">
+                                <h4>Roberto Nunes</h4>
+                                <p>Comprou uma Picape</p>
+                            </div>
+                        </div>
+                        <p>"Profissionais qualificados e honestos. Consegui um ótimo negócio e ainda ganhei acessórios. Nota 10!"</p>
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato -->
+        <section id="contato" class="section" style="background: #f4f7fc;">
+            <div class="container">
+                <h2 class="section-title"><span>Fale</span> Conosco</h2>
+                <div class="contato-grid">
+                    <div>
+                        <form id="contato-form">
+                            <div class="form-group">
+                                <label for="nome">Nome *</label>
+                                <input type="text" id="nome" name="nome" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">E-mail *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telefone">WhatsApp</label>
+                                <input type="text" id="telefone" name="telefone" placeholder="(81) 99999-9999">
+                            </div>
+                            <div class="form-group">
+                                <label for="mensagem">Mensagem</label>
+                                <textarea id="mensagem" rows="4"></textarea>
+                            </div>
+                            <button type="submit" class="btn-enviar">Enviar mensagem</button>
+                        </form>
+                        <p style="margin-top: 1rem;"><i class="fas fa-file-pdf" style="color: #d32f2f;"></i> <a href="#">Baixar nosso contrato de compra e venda (PDF)</a></p>
+                    </div>
+                    <div class="local-info">
+                        <h3><i class="fas fa-map-marker-alt"></i> Onde estamos</h3>
+                        <p><strong>Matriz:</strong> Av. dos Autos, 1500 - Boa Viagem, Recife - PE</p>
+                        <p><strong>Filial:</strong> Rua do Motor, 300 - Pina, Recife - PE</p>
+                        <p><strong>Horário:</strong> Seg a Sáb 9h às 19h</p>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.935623627917!2d-34.90321838521884!3d-8.126671082788405!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7ab1f9f6e8f2d3b%3A0x5d5a5c5b5a5c5b5a!2sRecife%2C%20PE!5e0!3m2!1spt-BR!2sbr!4v1620000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>AutoPrime</h4>
+                <p>Qualidade e confiança na compra do seu carro.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Cidades</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Recife</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Jaboatão</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Cabo de Santo Agostinho</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <ul>
+                    <li><i class="fas fa-phone"></i> (81) 3524-4368</li>
+                    <li><i class="fab fa-whatsapp"></i> (81) 98790-8235</li>
+                    <li><i class="fas fa-envelope"></i> contato@autoprime.com.br</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Siga-nos</h4>
+                <ul>
+                    <li><i class="fab fa-instagram"></i> @autoprime</li>
+                    <li><i class="fab fa-facebook"></i> /autoprime</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>AutoPrime – Todos os direitos reservados. CNPJ: 12.345.678/0001-99</p>
+            <p style="font-size: 0.8rem;">Desenvolvimento: inNAVE (adaptado)</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp fixo -->
+    <a href="https://wa.me/5581987908235" class="whatsapp-fixo" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <!-- Script simples para as abas -->
+    <script>
+        function showTab(tabId) {
+            // Esconde todos os conteúdos
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            // Mostra o selecionado
+            document.getElementById(tabId).classList.add('active');
+            // Ativa o botão correspondente
+            event.target.classList.add('active');
+        }
+
+        // Intercepta envio do formulário (apenas exemplo)
+        document.getElementById('contato-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Mensagem enviada com sucesso! Em breve entraremos em contato.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
