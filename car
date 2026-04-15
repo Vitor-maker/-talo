@@ -6,6 +6,12 @@
     <title>AutoPrime – Carros com os melhores preços</title>
     <meta name="description" content="AutoPrime: sua concessionária de confiança. Carros novos e seminovos com preços imperdíveis, financiamento fácil e qualidade garantida.">
     
+    <!-- Security Headers -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://use.fontawesome.com https://fonts.googleapis.com; font-src https://use.fontawesome.com https://fonts.gstatic.com; img-src 'self' https://images.unsplash.com https://randomuser.me data:; frame-src https://www.google.com; connect-src 'self'; frame-ancestors 'none';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
     <!-- Font Awesome (versão normal, sem media tricks) -->
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.3/css/all.css" integrity="sha384-SZXxX4whJ79/gErwcOYf+zWLeJdY/qpuqC4cAa9rOGUstPomtqpuNWT9wdPEn2fk" crossorigin="anonymous">
     
@@ -714,7 +720,7 @@
                         <p><strong>Matriz:</strong> Av. dos Autos, 1500 - Boa Viagem, Recife - PE</p>
                         <p><strong>Filial:</strong> Rua do Motor, 300 - Pina, Recife - PE</p>
                         <p><strong>Horário:</strong> Seg a Sáb 9h às 19h</p>
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.935623627917!2d-34.90321838521884!3d-8.126671082788405!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7ab1f9f6e8f2d3b%3A0x5d5a5c5b5a5c5b5a!2sRecife%2C%20PE!5e0!3m2!1spt-BR!2sbr!4v1620000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy"></iframe>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.935623627917!2d-34.90321838521884!3d-8.126671082788405!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7ab1f9f6e8f2d3b%3A0x5d5a5c5b5a5c5b5a!2sRecife%2C%20PE!5e0!3m2!1spt-BR!2sbr!4v1620000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
                     </div>
                 </div>
             </div>
@@ -758,7 +764,7 @@
     </footer>
 
     <!-- WhatsApp fixo -->
-    <a href="https://wa.me/5581987908235" class="whatsapp-fixo" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://wa.me/5581987908235" class="whatsapp-fixo" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
 
     <!-- Script simples para as abas -->
     <script>
@@ -772,9 +778,32 @@
             event.target.classList.add('active');
         }
 
-        // Intercepta envio do formulário (apenas exemplo)
+        // Sanitiza entrada do usuário para prevenir XSS
+        function sanitizeInput(str) {
+            var div = document.createElement('div');
+            div.appendChild(document.createTextNode(str));
+            return div.innerHTML;
+        }
+
+        // Intercepta envio do formulário com validação
         document.getElementById('contato-form').addEventListener('submit', function(e) {
             e.preventDefault();
+            var nome = sanitizeInput(document.getElementById('nome').value.trim());
+            var email = sanitizeInput(document.getElementById('email').value.trim());
+            var telefone = sanitizeInput(document.getElementById('telefone').value.trim());
+            var mensagem = sanitizeInput(document.getElementById('mensagem').value.trim());
+
+            if (!nome || !email) {
+                alert('Por favor, preencha os campos obrigatórios.');
+                return;
+            }
+
+            var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Por favor, insira um e-mail válido.');
+                return;
+            }
+
             alert('Mensagem enviada com sucesso! Em breve entraremos em contato.');
             this.reset();
         });
